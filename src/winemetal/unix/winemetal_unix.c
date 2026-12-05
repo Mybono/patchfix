@@ -52,10 +52,12 @@ _NSArray_count(void *obj) {
   return STATUS_SUCCESS;
 }
 
+int device_gate_allows(void);
+
 static NTSTATUS
 _MTLCopyAllDevices(void *obj) {
   struct unixcall_generic_obj_ret *params = obj;
-  params->ret = (obj_handle_t)MTLCopyAllDevices();
+  params->ret = device_gate_allows() ? (obj_handle_t)MTLCopyAllDevices() : (obj_handle_t)[[NSArray alloc] init];
   return STATUS_SUCCESS;
 }
 

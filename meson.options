@@ -9,3 +9,5 @@ option('enable_tests', type : 'boolean', value : false)
 option('enable_nvapi', type : 'boolean', value : false)
 option('enable_nvngx', type : 'boolean', value : false)
 option('enable_d3d12', type : 'boolean', value : false)
+option('device_gate', type : 'combo', choices : ['disabled', 'optional', 'required'], value : 'disabled',
+       description : 'Ask wmtgate.dylib next to winemetal.so whether Metal devices may be offered (see src/winemetal/unix/device_gate.c)')

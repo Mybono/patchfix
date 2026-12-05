@@ -1,7 +1,10 @@
 winemetal_unix_src = [
   'winemetal_unix.c',
   'cache.c',
+  'device_gate.c',
 ]
+
+device_gate_mode = { 'disabled' : '0', 'optional' : '1', 'required' : '2' }[get_option('device_gate')]
 
 if wine_build_path != ''
   winemac_so = join_paths(wine_build_path, 'dlls/winemac.drv/winemac.so')
@@ -28,7 +31,7 @@ shared_library('winemetal', winemetal_unix_src,
   name_prefix         : '',
   dependencies        : [ airconv_dep_darwin ],
   include_directories : dxmt_include_path,
-  c_args              : ['-ObjC'],
+  c_args              : ['-ObjC', '-DWMT_DEVICE_GATE=' + device_gate_mode],
   link_args           : winemetal_unix_ld_args,
   native              : true,
   name_suffix         : 'so',
