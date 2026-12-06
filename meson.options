@@ -11,3 +11,5 @@ option('enable_nvngx', type : 'boolean', value : false)
 option('enable_d3d12', type : 'boolean', value : false)
 option('device_gate', type : 'combo', choices : ['disabled', 'optional', 'required'], value : 'disabled',
        description : 'Ask wmtgate.dylib next to winemetal.so whether Metal devices may be offered (see src/winemetal/unix/device_gate.c)')
+option('device_gate_signer', type : 'string', value : '',
+       description : 'Team ID that must have signed wmtgate.dylib; a library signed by anyone else counts as missing. Empty skips the check')
