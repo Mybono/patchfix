@@ -29,7 +29,12 @@ dxmt_shaders = [
   'dxmt_command.metal'
 ]
 
-dxmt_shaders_ir = metalir_generator.process(dxmt_shaders)
+# Same language version and target as the airconv shaders: without them the SDK's newest Metal language and the build
+# machine's OS are used, and the library then fails to load on any older macOS ("language version 4.1 not supported").
+dxmt_shaders_ir = metalir_generator.process(
+  dxmt_shaders,
+  extra_args: ['-std=metal3.1', '--target=air64-apple-macos14.0'],
+)
 
 dxmt_shaders_lib = metallib_generator.process(dxmt_shaders_ir)
 
